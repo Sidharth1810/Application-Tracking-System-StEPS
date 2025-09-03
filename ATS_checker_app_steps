@@ -1,0 +1,42 @@
+ #Installing necessary tools#
+ ===================================================================================================================
+ sudo apt update && sudo apt install python3 python3-pip python3-venv -y
+ sudo apt install git -y && sudo apt install poppler-utils -y
+ apt update
+ git clone https://github.com/CloudDevOpsHub/Application-Tracking-System.git
+ cd Application-Tracking-System/
+
+ # setting up python env#
+ ===================================================================================================================
+ python3 -m venv venv
+ source venv/bin/activate
+
+ #upgrading the python env#
+ ===================================================================================================================
+ pip install --upgrade pip
+ pip install -r requirements.txt
+ pip install google-generativeai
+ apt update
+
+ #Getting Gemini api key#
+ # GCP-->search gemini API-->enable-->manage-->credentials tab-->create credentails(api key)-->copy #
+
+ #Providing Gemini api key#
+ ===================================================================================================================
+ mkdir -p .streamlit
+ vi .streamlit/secrets.toml         
+
+ #paste GOOGLE_API_KEY = "(paste api key here)"
+
+ #running the ATS checker app#
+ ===================================================================================================================
+ streamlit run app.py --server.port 8501 --server.enableCORS=false
+
+ #hit the public/external IP in the browser#
+
+
+
+
+
+
+
